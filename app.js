@@ -331,7 +331,7 @@
     'claude-code-101': {
       issuer: 'ANTHROPIC • CLAUDE ACADEMY',
       title: 'Claude Code 101',
-      img: 'assets/certs/claude-code-101.png?v=8.0',
+      img: 'assets/certs/claude-code-101.png?v=11.0',
       verifyUrl: 'https://academy.claude.com/verify/b74bb344e65de257a26c3b2678a46d25'
     },
     'claude-ai-fluency': {
