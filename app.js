@@ -326,6 +326,100 @@
     if (modal) modal.style.display = 'none';
   };
 
+  // --- 3D Certifications & Holographic Medallions Engine ---
+  const certLightboxData = {
+    'claude-code-101': {
+      issuer: 'ANTHROPIC • CLAUDE ACADEMY',
+      title: 'Claude Code 101',
+      img: 'assets/certs/claude-code-101.png',
+      verifyUrl: 'https://academy.claude.com/verify/b74bb344e65de257a26c3b2678a46d25'
+    },
+    'claude-ai-fluency': {
+      issuer: 'ANTHROPIC • CLAUDE ACADEMY',
+      title: 'AI Fluency for students',
+      img: 'assets/certs/claude-ai-fluency.png',
+      verifyUrl: 'https://academy.claude.com/verify/121f7e3fd0f1aebb1b0cbfa7b2e16c1f'
+    }
+  };
+
+  window.openCertLightbox = function(key) {
+    const data = certLightboxData[key];
+    if (!data) return;
+    const modal = document.getElementById('cert-lightbox-modal');
+    const imgEl = document.getElementById('lightbox-cert-img');
+    const issuerEl = document.getElementById('lightbox-cert-issuer');
+    const titleEl = document.getElementById('lightbox-cert-title');
+    const linkEl = document.getElementById('lightbox-verify-link');
+
+    if (modal && imgEl && issuerEl && titleEl && linkEl) {
+      imgEl.src = data.img;
+      imgEl.alt = data.title;
+      issuerEl.textContent = data.issuer;
+      titleEl.textContent = data.title;
+      linkEl.href = data.verifyUrl;
+      modal.style.display = 'flex';
+    }
+  };
+
+  window.closeCertLightbox = function() {
+    const modal = document.getElementById('cert-lightbox-modal');
+    if (modal) modal.style.display = 'none';
+  };
+
+  function bind3DInteractiveFlipTilt(el, maxTilt, trackGlare) {
+    if (!el) return;
+
+    const toggleFlip = () => {
+      el.classList.toggle('is-flipped');
+      const baseRotY = el.classList.contains('is-flipped') ? 180 : 0;
+      el.style.transition = 'transform 0.8s cubic-bezier(0.22, 1, 0.36, 1)';
+      el.style.transform = `rotateY(${baseRotY}deg)`;
+    };
+
+    el.addEventListener('click', toggleFlip);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
+
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const xPct = (e.clientX - rect.left) / rect.width;
+      const yPct = (e.clientY - rect.top) / rect.height;
+      const tiltY = (xPct - 0.5) * 2 * maxTilt;
+      const tiltX = -(yPct - 0.5) * 2 * maxTilt;
+      const baseRotY = el.classList.contains('is-flipped') ? 180 : 0;
+
+      el.style.transition = 'transform 0.12s ease-out';
+      el.style.transform = `rotateY(${baseRotY + tiltY}deg) rotateX(${tiltX}deg) scale3d(1.03, 1.03, 1.03)`;
+
+      if (trackGlare) {
+        const glareEl = el.querySelector('.plaque-glare');
+        if (glareEl) {
+          glareEl.style.setProperty('--glare-x', `${(xPct * 100).toFixed(1)}%`);
+          glareEl.style.setProperty('--glare-y', `${(yPct * 100).toFixed(1)}%`);
+          glareEl.style.setProperty('--glare-opacity', '1');
+        }
+      }
+    });
+
+    el.addEventListener('mouseleave', () => {
+      const baseRotY = el.classList.contains('is-flipped') ? 180 : 0;
+      el.style.transition = 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)';
+      el.style.transform = `rotateY(${baseRotY}deg)`;
+
+      if (trackGlare) {
+        const glareEl = el.querySelector('.plaque-glare');
+        if (glareEl) glareEl.style.setProperty('--glare-opacity', '0');
+      }
+    });
+  }
+
+  document.querySelectorAll('.cert-plaque-3d').forEach(el => bind3DInteractiveFlipTilt(el, 10, true));
+  document.querySelectorAll('.medallion-coin-3d').forEach(el => bind3DInteractiveFlipTilt(el, 16, false));
+
   // Helper for mascot emotion buttons
   window.triggerEmotion = function(emotion) {
     if (typeof window.triggerMascotEmotion === 'function') {

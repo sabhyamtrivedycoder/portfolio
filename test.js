@@ -83,6 +83,11 @@ runTest('All required 3D Framer and Book assets exist on disk', () => {
     'assets/mascots/sabhyam-reactions.webp',
     'assets/logo.png',
     'assets/logo-badge.png',
+    'assets/certs/claude-code-101.png',
+    'assets/certs/claude-ai-fluency.png',
+    'assets/certs/openai-ai-foundations.png',
+    'assets/certs/openai-college-students.png',
+    'assets/certs/openai-educators.png',
     'favicon.png',
     'favicon.svg'
   ];
@@ -118,7 +123,21 @@ runTest('Crystal glass navigation menu with open/close toggle configured', () =>
   assert(appJs.includes('toggleNavMenu'), 'app.js must implement toggleNavMenu function');
 });
 
-// 8. Zero Emojis Constraint
+// 8. 3D Certifications & Holographic Medallions Verification
+runTest('3D Certifications Vault configured with 2 Claude plaques and 3 OpenAI medallions', () => {
+  assert(indexHtml.includes('id="certifications"'), 'Must include certifications section');
+  assert(indexHtml.includes('https://academy.claude.com/verify/b74bb344e65de257a26c3b2678a46d25'), 'Must include Claude Code 101 verification URL');
+  assert(indexHtml.includes('https://academy.claude.com/verify/121f7e3fd0f1aebb1b0cbfa7b2e16c1f'), 'Must include AI Fluency verification URL');
+  assert(indexHtml.includes('OpenAI Academy'), 'Must include OpenAI Academy');
+  assert(indexHtml.includes('AI Foundations'), 'Must include AI Foundations medallion');
+  assert(indexHtml.includes('AI for College Students'), 'Must include AI for College Students medallion');
+  assert(indexHtml.includes('AI for Educators'), 'Must include AI for Educators medallion');
+  assert(stylesCss.includes('.cert-plaque-3d'), 'styles.css must style 3D certificate plaques');
+  assert(stylesCss.includes('.medallion-coin-3d'), 'styles.css must style 3D coin medallions');
+  assert(appJs.includes('bind3DInteractiveFlipTilt'), 'app.js must bind interactive 3D flip and tilt');
+});
+
+// 9. Zero Emojis Constraint
 runTest('Strict zero emojis check across HTML, CSS, JS, and Markdown', () => {
   const emojiRegex = /[\uD800-\uDBFF][\uDC00-\uDFFF]/g;
   const filesToCheck = [indexHtml, stylesCss, appJs, mascotJs];

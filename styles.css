@@ -1945,6 +1945,664 @@ a {
   transform: translateY(-2px);
 }
 
+/* ==========================================================================
+   3D Certifications & Verified Credentials Vault
+   ========================================================================== */
+.certifications-section {
+  position: relative;
+  z-index: 2;
+  padding: 5.5rem 0 6.5rem 0;
+}
+
+.certs-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3.5rem auto;
+}
+
+.certs-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 0.45rem 1.15rem;
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+  box-shadow: 0 8px 20px rgba(31, 24, 61, 0.15);
+}
+
+.certs-subheading {
+  font-size: 1.12rem;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(31, 24, 61, 0.3);
+  margin-top: 0.65rem;
+  line-height: 1.6;
+}
+
+/* Stage 1: True 3D Extruded Certificate Plaques */
+.certs-plaques-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 2.75rem;
+  margin-bottom: 4.5rem;
+  perspective: 1600px;
+}
+
+.cert-plaque-scene {
+  perspective: 1400px;
+  width: 100%;
+  min-height: 390px;
+}
+
+.cert-plaque-3d {
+  position: relative;
+  width: 100%;
+  height: 390px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.cert-plaque-3d.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* 3D Physical Slab Edges */
+.plaque-edge {
+  position: absolute;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(149, 123, 220, 0.85) 50%, rgba(31, 24, 61, 0.9) 100%);
+  pointer-events: none;
+}
+
+.plaque-edge-top {
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 14px;
+  transform: rotateX(90deg) translateZ(7px);
+}
+
+.plaque-edge-bottom {
+  bottom: 0;
+  left: 16px;
+  right: 16px;
+  height: 14px;
+  transform: rotateX(-90deg) translateZ(7px);
+}
+
+.plaque-edge-left {
+  top: 16px;
+  bottom: 16px;
+  left: 0;
+  width: 14px;
+  transform: rotateY(-90deg) translateZ(7px);
+}
+
+.plaque-edge-right {
+  top: 16px;
+  bottom: 16px;
+  right: 0;
+  width: 14px;
+  transform: rotateY(90deg) translateZ(7px);
+}
+
+.plaque-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.plaque-front {
+  transform: translateZ(7px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.14) 100%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 28px 55px rgba(31, 24, 61, 0.35),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.plaque-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 260px at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: var(--glare-opacity, 0);
+  transition: opacity 0.25s ease;
+  z-index: 4;
+  mix-blend-mode: overlay;
+}
+
+.plaque-frame-inner {
+  flex: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(15, 12, 34, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: #1a1630;
+  transform: translateZ(16px);
+}
+
+.plaque-frame-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.plaque-front-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  gap: 0.5rem;
+  transform: translateZ(18px);
+}
+
+.plaque-issuer-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  color: #ffffff;
+}
+
+.tag-claude-coral {
+  background: rgba(200, 109, 79, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.tag-claude-violet {
+  background: rgba(114, 98, 217, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.plaque-flip-hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #ffffff;
+  font-weight: 600;
+  opacity: 0.9;
+  text-shadow: 0 1px 4px rgba(31, 24, 61, 0.45);
+}
+
+/* Back Face of 3D Plaque */
+.plaque-back {
+  transform: rotateY(180deg) translateZ(7px);
+  background: linear-gradient(145deg, #181330 0%, #0d0a1d 100%);
+  border: 1.5px solid rgba(167, 139, 250, 0.55);
+  box-shadow:
+    0 28px 55px rgba(13, 10, 29, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.25);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cert-plaque-3d.is-flipped .plaque-front {
+  pointer-events: none;
+}
+
+.cert-plaque-3d.is-flipped .plaque-back {
+  pointer-events: auto;
+}
+
+.plaque-back-content {
+  transform: translateZ(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.plaque-back-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 1.8px;
+  color: #79a6ff;
+  font-weight: 700;
+}
+
+.plaque-back-title {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.plaque-back-meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #a78bfa;
+}
+
+.plaque-back-desc {
+  font-size: 0.93rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.plaque-verify-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.verify-id-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #94a3b8;
+  letter-spacing: 1px;
+}
+
+.verify-id-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #38bdf8;
+  word-break: break-all;
+}
+
+.plaque-back-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.btn-verify-cert {
+  flex: 1;
+  text-align: center;
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-verify-cert:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(14, 165, 233, 0.55);
+}
+
+.btn-inspect-cert {
+  padding: 0.65rem 1.15rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-inspect-cert:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+}
+
+/* Stage 2: 3D Floating Holographic Coin Medallions (OpenAI Academy) */
+.medallions-showcase-wrap {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.1) 100%);
+  backdrop-filter: blur(24px) saturate(190%);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 28px;
+  padding: 2.75rem 2rem;
+  box-shadow:
+    0 24px 55px rgba(31, 24, 61, 0.22),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.9);
+}
+
+.medallions-stage-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.medallions-stage-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+  background: rgba(31, 24, 61, 0.65);
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.medallions-stage-hint {
+  font-size: 0.92rem;
+  color: #ffffff;
+  margin-top: 0.65rem;
+  text-shadow: 0 1px 4px rgba(31, 24, 61, 0.35);
+}
+
+.medallions-3d-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2.5rem;
+  justify-items: center;
+}
+
+.medallion-3d-pedestal-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 260px;
+}
+
+.medallion-orbit-stage {
+  perspective: 1100px;
+  width: 214px;
+  height: 214px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: medallionLevitate 4.4s ease-in-out infinite;
+}
+
+.medallion-3d-pedestal-unit:nth-child(2) .medallion-orbit-stage {
+  animation-delay: -1.4s;
+}
+
+.medallion-3d-pedestal-unit:nth-child(3) .medallion-orbit-stage {
+  animation-delay: -2.8s;
+}
+
+@keyframes medallionLevitate {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.medallion-coin-3d {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.medallion-coin-3d.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* Stacked Metallic Coin Thickness Rim */
+.coin-rim-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 45deg, #f8fafc, #93c5fd, #c4b5fd, #fde68a, #f8fafc);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
+
+.coin-rim-1 { transform: translateZ(-5px); }
+.coin-rim-2 { transform: translateZ(0px); }
+.coin-rim-3 { transform: translateZ(5px); }
+
+.coin-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.coin-front {
+  transform: translateZ(7px);
+  box-shadow:
+    0 18px 36px rgba(31, 24, 61, 0.35),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+.coin-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.coin-holo-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0.48) 48%, rgba(255, 255, 255, 0) 70%);
+  transform: translateX(-110%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.medallion-coin-3d:hover .coin-holo-sweep {
+  transform: translateX(110%);
+}
+
+/* Engraved Reverse Coin Face */
+.coin-back {
+  transform: rotateY(180deg) translateZ(7px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.75rem 1.85rem;
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 4px 18px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.medallion-coin-3d.is-flipped .coin-front {
+  pointer-events: none;
+}
+
+.medallion-coin-3d.is-flipped .coin-back {
+  pointer-events: auto;
+}
+
+.coin-back-azure {
+  background: radial-gradient(circle at 30% 30%, #2563eb, #1e1b4b);
+}
+
+.coin-back-prism {
+  background: radial-gradient(circle at 30% 30%, #9333ea, #1e1b4b);
+}
+
+.coin-back-gold {
+  background: radial-gradient(circle at 30% 30%, #d97706, #1e1b4b);
+}
+
+.coin-back-org {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 1.3px;
+  color: #bae6fd;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.coin-back-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+
+.coin-back-desc {
+  font-size: 0.68rem;
+  color: #e2e8f0;
+  line-height: 1.35;
+  margin-bottom: 0.45rem;
+}
+
+.coin-back-holder {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: #fde68a;
+  font-weight: 600;
+}
+
+.medallion-holo-shadow {
+  width: 145px;
+  height: 18px;
+  margin-top: 0.85rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(31, 24, 61, 0.42) 0%, rgba(31, 24, 61, 0) 70%);
+  animation: shadowPulse 4.4s ease-in-out infinite;
+}
+
+@keyframes shadowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(0.84);
+    opacity: 0.45;
+  }
+}
+
+.medallion-caption-card {
+  margin-top: 0.85rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+  padding: 0.65rem 1.15rem;
+  width: 100%;
+  box-shadow: 0 8px 20px rgba(31, 24, 61, 0.12);
+}
+
+.medallion-issuer {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #1f183d;
+  text-transform: uppercase;
+  display: block;
+}
+
+.medallion-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(31, 24, 61, 0.35);
+  margin-top: 0.15rem;
+}
+
+/* Fullscreen 3D Certificate Zoom Lightbox */
+#cert-lightbox-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 12, 34, 0.82);
+  backdrop-filter: blur(18px);
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.cert-lightbox-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 24px;
+  padding: 1.25rem;
+  max-width: 780px;
+  width: 100%;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+}
+
+.cert-lightbox-img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.cert-lightbox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 0.5rem 0.25rem 0.5rem;
+}
+
+.lightbox-issuer-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #79a6ff;
+  letter-spacing: 1px;
+  font-weight: 700;
+  display: block;
+}
+
+.lightbox-cert-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: #ffffff;
+}
+
+.lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-close-lightbox {
+  padding: 0.65rem 1.25rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-close-lightbox:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .whoami-grid {
@@ -1973,5 +2631,13 @@ a {
   .floating-nav-corner {
     bottom: 1rem;
     left: 1rem;
+  }
+  .certs-plaques-grid {
+    grid-template-columns: 1fr;
+  }
+  .cert-plaque-scene,
+  .cert-plaque-3d {
+    min-height: 310px;
+    height: 310px;
   }
 }
