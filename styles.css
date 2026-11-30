@@ -1987,8 +1987,8 @@ a {
 /* Stage 1: True 3D Extruded Certificate Plaques */
 .certs-plaques-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.25rem;
   margin-bottom: 4.5rem;
   perspective: 1600px;
 }
@@ -2107,6 +2107,10 @@ a {
   background: #7e75b2;
 }
 
+[data-cert="claude-code-in-action"] .plaque-frame-inner {
+  background: #629987;
+}
+
 .plaque-frame-inner img {
   width: 100%;
   height: 100%;
@@ -2140,6 +2144,11 @@ a {
 
 .tag-claude-violet {
   background: rgba(114, 98, 217, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.tag-claude-teal {
+  background: rgba(98, 153, 135, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.45);
 }
 
@@ -2637,13 +2646,16 @@ a {
   }
 }
 
+@media (max-width: 720px) {
+  .certs-plaques-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .floating-nav-corner {
     bottom: 1rem;
     left: 1rem;
-  }
-  .certs-plaques-grid {
-    grid-template-columns: 1fr;
   }
   .plaque-back {
     padding: 1.25rem;

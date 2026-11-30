@@ -345,6 +345,12 @@
       title: 'AI Fluency for builders',
       img: 'assets/certs/claude-ai-fluency-builders.png?v=9.0',
       verifyUrl: 'https://academy.claude.com/verify/8b032450790aba4b2610db91048a6502'
+    },
+    'claude-code-in-action': {
+      issuer: 'ANTHROPIC • CLAUDE ACADEMY',
+      title: 'Claude Code in action',
+      img: 'assets/certs/claude-code-in-action.png?v=10.0',
+      verifyUrl: 'https://academy.claude.com/verify/8e47045c30198a509eda813bd9966661'
     }
   };
 
