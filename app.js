@@ -331,13 +331,13 @@
     'claude-code-101': {
       issuer: 'ANTHROPIC • CLAUDE ACADEMY',
       title: 'Claude Code 101',
-      img: 'assets/certs/claude-code-101.png',
+      img: 'assets/certs/claude-code-101.png?v=8.0',
       verifyUrl: 'https://academy.claude.com/verify/b74bb344e65de257a26c3b2678a46d25'
     },
     'claude-ai-fluency': {
       issuer: 'ANTHROPIC • CLAUDE ACADEMY',
       title: 'AI Fluency for students',
-      img: 'assets/certs/claude-ai-fluency.png',
+      img: 'assets/certs/claude-ai-fluency.png?v=8.0',
       verifyUrl: 'https://academy.claude.com/verify/121f7e3fd0f1aebb1b0cbfa7b2e16c1f'
     }
   };

@@ -1996,13 +1996,11 @@ a {
 .cert-plaque-scene {
   perspective: 1400px;
   width: 100%;
-  min-height: 390px;
 }
 
 .cert-plaque-3d {
   position: relative;
   width: 100%;
-  height: 390px;
   transform-style: preserve-3d;
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
@@ -2052,8 +2050,6 @@ a {
 }
 
 .plaque-face {
-  position: absolute;
-  inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border-radius: 22px;
@@ -2061,6 +2057,7 @@ a {
 }
 
 .plaque-front {
+  position: relative;
   transform: translateZ(7px);
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.14) 100%);
   backdrop-filter: blur(22px) saturate(180%);
@@ -2090,7 +2087,8 @@ a {
 }
 
 .plaque-frame-inner {
-  flex: 1;
+  width: 100%;
+  aspect-ratio: 3300 / 2250;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 10px 26px rgba(15, 12, 34, 0.25);
@@ -2099,10 +2097,18 @@ a {
   transform: translateZ(16px);
 }
 
+[data-cert="claude-code-101"] .plaque-frame-inner {
+  background: #c86d4f;
+}
+
+[data-cert="claude-ai-fluency"] .plaque-frame-inner {
+  background: #7e75b2;
+}
+
 .plaque-frame-inner img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -2146,6 +2152,8 @@ a {
 
 /* Back Face of 3D Plaque */
 .plaque-back {
+  position: absolute;
+  inset: 0;
   transform: rotateY(180deg) translateZ(7px);
   background: linear-gradient(145deg, #181330 0%, #0d0a1d 100%);
   border: 1.5px solid rgba(167, 139, 250, 0.55);
@@ -2635,9 +2643,7 @@ a {
   .certs-plaques-grid {
     grid-template-columns: 1fr;
   }
-  .cert-plaque-scene,
-  .cert-plaque-3d {
-    min-height: 310px;
-    height: 310px;
+  .plaque-back {
+    padding: 1.25rem;
   }
 }
