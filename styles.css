@@ -1987,8 +1987,8 @@ a {
 /* Stage 1: True 3D Extruded Certificate Plaques */
 .certs-plaques-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 2.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 2rem;
   margin-bottom: 4.5rem;
   perspective: 1600px;
 }
@@ -2058,6 +2058,7 @@ a {
 
 .plaque-front {
   position: relative;
+  min-height: 325px;
   transform: translateZ(7px);
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.14) 100%);
   backdrop-filter: blur(22px) saturate(180%);
@@ -2065,7 +2066,7 @@ a {
   box-shadow:
     0 28px 55px rgba(31, 24, 61, 0.35),
     inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
-  padding: 0.95rem;
+  padding: 0.9rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2097,7 +2098,8 @@ a {
   transform: translateZ(16px);
 }
 
-[data-cert="claude-code-101"] .plaque-frame-inner {
+[data-cert="claude-code-101"] .plaque-frame-inner,
+[data-cert="claude-ai-fluency-builders"] .plaque-frame-inner {
   background: #c86d4f;
 }
 
@@ -2160,7 +2162,7 @@ a {
   box-shadow:
     0 28px 55px rgba(13, 10, 29, 0.5),
     inset 0 1px 2px rgba(255, 255, 255, 0.25);
-  padding: 2rem;
+  padding: 1.35rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -2179,34 +2181,34 @@ a {
   transform: translateZ(20px);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.48rem;
 }
 
 .plaque-back-kicker {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 1.8px;
+  font-size: 0.65rem;
+  letter-spacing: 1.6px;
   color: #79a6ff;
   font-weight: 700;
 }
 
 .plaque-back-title {
   font-family: var(--font-display);
-  font-size: 1.85rem;
+  font-size: 1.42rem;
   color: #ffffff;
   line-height: 1.15;
 }
 
 .plaque-back-meta {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.7rem;
   color: #a78bfa;
 }
 
 .plaque-back-desc {
-  font-size: 0.93rem;
+  font-size: 0.82rem;
   color: #cbd5e1;
-  line-height: 1.55;
+  line-height: 1.45;
 }
 
 .plaque-verify-box {

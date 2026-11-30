@@ -85,6 +85,7 @@ runTest('All required 3D Framer and Book assets exist on disk', () => {
     'assets/logo-badge.png',
     'assets/certs/claude-code-101.png',
     'assets/certs/claude-ai-fluency.png',
+    'assets/certs/claude-ai-fluency-builders.png',
     'assets/certs/openai-ai-foundations.png',
     'assets/certs/openai-college-students.png',
     'assets/certs/openai-educators.png',
@@ -124,10 +125,12 @@ runTest('Crystal glass navigation menu with open/close toggle configured', () =>
 });
 
 // 8. 3D Certifications & Holographic Medallions Verification
-runTest('3D Certifications Vault configured with 2 Claude plaques and 3 OpenAI medallions', () => {
+runTest('3D Certifications Vault configured with 3 Claude plaques and 3 OpenAI medallions', () => {
   assert(indexHtml.includes('id="certifications"'), 'Must include certifications section');
   assert(indexHtml.includes('https://academy.claude.com/verify/b74bb344e65de257a26c3b2678a46d25'), 'Must include Claude Code 101 verification URL');
   assert(indexHtml.includes('https://academy.claude.com/verify/121f7e3fd0f1aebb1b0cbfa7b2e16c1f'), 'Must include AI Fluency verification URL');
+  assert(indexHtml.includes('https://academy.claude.com/verify/8b032450790aba4b2610db91048a6502'), 'Must include AI Fluency for builders verification URL');
+  assert(indexHtml.includes('AI Fluency for builders'), 'Must include AI Fluency for builders');
   assert(indexHtml.includes('OpenAI Academy'), 'Must include OpenAI Academy');
   assert(indexHtml.includes('AI Foundations'), 'Must include AI Foundations medallion');
   assert(indexHtml.includes('AI for College Students'), 'Must include AI for College Students medallion');

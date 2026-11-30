@@ -339,6 +339,12 @@
       title: 'AI Fluency for students',
       img: 'assets/certs/claude-ai-fluency.png?v=8.0',
       verifyUrl: 'https://academy.claude.com/verify/121f7e3fd0f1aebb1b0cbfa7b2e16c1f'
+    },
+    'claude-ai-fluency-builders': {
+      issuer: 'ANTHROPIC • CLAUDE ACADEMY',
+      title: 'AI Fluency for builders',
+      img: 'assets/certs/claude-ai-fluency-builders.png?v=9.0',
+      verifyUrl: 'https://academy.claude.com/verify/8b032450790aba4b2610db91048a6502'
     }
   };
 
