@@ -2651,6 +2651,12 @@ a {
   .floating-balloon {
     display: none;
   }
+  .cloud-hero-right,
+  .cloud-hero-left,
+  .cloud-mid-right,
+  .cloud-books-left {
+    width: 280px;
+  }
   .brand-logo-badge,
   .nav-menu-card.crystal-glass,
   .chronometer-hero-card,
