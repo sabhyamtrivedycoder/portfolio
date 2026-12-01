@@ -90,7 +90,6 @@
         cursor: pointer;
         user-select: none;
         outline: none;
-        filter: drop-shadow(0 14px 28px rgba(31, 24, 61, 0.35));
         transition: transform 0.2s ease;
       ">
         <span class="mascot-squash" style="
@@ -113,7 +112,6 @@
           <span class="mascot-reactions" style="
             position: absolute;
             inset: 0;
-            background-image: url('${reactionsUrl}');
             background-size: 300% 300%;
             background-repeat: no-repeat;
             background-position: ${getCellPos(0)};
@@ -129,11 +127,24 @@
     const dirLayer = container.querySelector('.mascot-directions');
     const reactLayer = container.querySelector('.mascot-reactions');
 
+    let reactionsLoaded = false;
+    function ensureReactionsLoaded() {
+      if (reactionsLoaded) return;
+      reactionsLoaded = true;
+      reactLayer.style.backgroundImage = `url('${reactionsUrl}')`;
+    }
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => ensureReactionsLoaded(), { timeout: 2500 });
+    } else {
+      setTimeout(ensureReactionsLoaded, 1500);
+    }
+
     let sector = -1;
     let pointer = null;
     let currentDirection = 'center';
     let currentReaction = null;
     let timers = [];
+    let aimPending = false;
     const boops = { count: 0, at: 0 };
 
     function setDir(d) {
@@ -148,6 +159,7 @@
     function setReact(r) {
       currentReaction = r;
       if (r) {
+        ensureReactionsLoaded();
         const idx = REACTIONS.indexOf(r);
         reactLayer.style.backgroundPosition = getCellPos(idx !== -1 ? idx : 0);
         reactLayer.style.opacity = '1';
@@ -159,6 +171,7 @@
     }
 
     function aim() {
+      aimPending = false;
       if (!pointer || currentReaction) return;
       const box = button.getBoundingClientRect();
       const dx = pointer.x - (box.left + box.width / 2);
@@ -179,12 +192,18 @@
       setDir(CLOCKWISE[sector]);
     }
 
+    function scheduleAim() {
+      if (aimPending) return;
+      aimPending = true;
+      requestAnimationFrame(aim);
+    }
+
     window.addEventListener('pointermove', (e) => {
       pointer = { x: e.clientX, y: e.clientY };
-      aim();
+      scheduleAim();
     }, { passive: true });
 
-    window.addEventListener('scroll', aim, { passive: true });
+    window.addEventListener('scroll', scheduleAim, { passive: true });
 
     function triggerBoop() {
       timers.forEach(clearTimeout);

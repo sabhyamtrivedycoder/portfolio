@@ -15,54 +15,80 @@
   const speechBubble = document.querySelector('.mascot-speech-bubble');
   const butterflyScene = document.querySelector('.butterfly-3d-scene');
 
-  window.addEventListener('mousemove', (e) => {
-    const cx = window.innerWidth / 2;
-    const cy = window.innerHeight / 2;
-    const dx = (e.clientX - cx) / cx;
-    const dy = (e.clientY - cy) / cy;
+  let parallaxPending = false;
+  let lastMouseX = 0;
+  let lastMouseY = 0;
 
-    if (balloon) {
-      balloon.style.transform = `translate3d(${dx * -45}px, ${dy * -32}px, 0) rotateZ(${dx * 6}deg) rotateY(${dx * 8}deg)`;
-    }
-    if (cloudRight) {
-      cloudRight.style.transform = `translate3d(${dx * -35}px, ${dy * -22}px, 0)`;
-    }
-    if (cloudLeft) {
-      cloudLeft.style.transform = `translate3d(${dx * 30}px, ${dy * 20}px, 0)`;
-    }
-    if (heroTitle) {
-      heroTitle.style.transform = `perspective(1000px) rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg) translateZ(30px)`;
-    }
-    if (speechBubble) {
-      speechBubble.style.transform = `translate3d(${dx * 16}px, ${dy * 10}px, 0)`;
-    }
-    if (butterflyScene) {
-      butterflyScene.style.transform = `perspective(900px) rotateY(${dx * 12}deg) rotateX(${-dy * 8}deg) translateZ(${Math.abs(dx) * 25}px)`;
-    }
-  });
+  window.addEventListener('mousemove', (e) => {
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+    if (parallaxPending) return;
+    parallaxPending = true;
+    requestAnimationFrame(() => {
+      parallaxPending = false;
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const dx = (lastMouseX - cx) / cx;
+      const dy = (lastMouseY - cy) / cy;
+
+      if (balloon) {
+        balloon.style.transform = `translate3d(${dx * -45}px, ${dy * -32}px, 0) rotateZ(${dx * 6}deg) rotateY(${dx * 8}deg)`;
+      }
+      if (cloudRight) {
+        cloudRight.style.transform = `translate3d(${dx * -35}px, ${dy * -22}px, 0)`;
+      }
+      if (cloudLeft) {
+        cloudLeft.style.transform = `translate3d(${dx * 30}px, ${dy * 20}px, 0)`;
+      }
+      if (heroTitle) {
+        heroTitle.style.transform = `perspective(1000px) rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg) translateZ(30px)`;
+      }
+      if (speechBubble) {
+        speechBubble.style.transform = `translate3d(${dx * 16}px, ${dy * 10}px, 0)`;
+      }
+      if (butterflyScene) {
+        butterflyScene.style.transform = `perspective(900px) rotateY(${dx * 12}deg) rotateX(${-dy * 8}deg) translateZ(${Math.abs(dx) * 25}px)`;
+      }
+    });
+  }, { passive: true });
 
   // --- Interactive 3D Card Tilt ---
   function apply3DTilt(element, maxAngle = 12) {
+    let tiltPending = false;
+    let mx = 0;
+    let my = 0;
     element.addEventListener('mousemove', (e) => {
-      const rect = element.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const xPct = (x / rect.width - 0.5) * 2;
-      const yPct = (y / rect.height - 0.5) * 2;
-
-      element.style.transform = `perspective(800px) rotateY(${xPct * maxAngle}deg) rotateX(${-yPct * maxAngle}deg) scale3d(1.03, 1.03, 1.03)`;
-    });
+      mx = e.clientX;
+      my = e.clientY;
+      if (tiltPending) return;
+      tiltPending = true;
+      requestAnimationFrame(() => {
+        tiltPending = false;
+        const rect = element.getBoundingClientRect();
+        const xPct = ((mx - rect.left) / rect.width - 0.5) * 2;
+        const yPct = ((my - rect.top) / rect.height - 0.5) * 2;
+        element.style.transform = `perspective(800px) rotateY(${xPct * maxAngle}deg) rotateX(${-yPct * maxAngle}deg) scale3d(1.03, 1.03, 1.03)`;
+      });
+    }, { passive: true });
 
     element.addEventListener('mouseleave', () => {
       element.style.transform = '';
     });
   }
 
-  // Apply tilt to consoles, polaroids & world clock cards
-  document.querySelectorAll('.pocket-console-chassis').forEach(el => apply3DTilt(el, 8));
-  document.querySelectorAll('.polaroid-frame').forEach(el => apply3DTilt(el, 14));
-  document.querySelectorAll('.chronometer-hero-card').forEach(el => apply3DTilt(el, 5));
-  document.querySelectorAll('.hub-3d-card').forEach(el => apply3DTilt(el, 10));
+  function initBelowFoldTilt() {
+    document.querySelectorAll('.pocket-console-chassis').forEach(el => apply3DTilt(el, 8));
+    document.querySelectorAll('.polaroid-frame').forEach(el => apply3DTilt(el, 14));
+    document.querySelectorAll('.chronometer-hero-card').forEach(el => apply3DTilt(el, 5));
+    document.querySelectorAll('.hub-3d-card').forEach(el => apply3DTilt(el, 10));
+    document.querySelectorAll('.cert-plaque-3d').forEach(el => bind3DInteractiveFlipTilt(el, 10, true));
+    document.querySelectorAll('.medallion-coin-3d').forEach(el => bind3DInteractiveFlipTilt(el, 16, false));
+  }
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(initBelowFoldTilt, { timeout: 1200 });
+  } else {
+    setTimeout(initBelowFoldTilt, 50);
+  }
 
   // --- 3D World Clock & Tech Hub Time Engine ---
   const HUBS = [
@@ -110,21 +136,40 @@
     }
   ];
 
-  function updateClocks() {
-    const now = new Date();
-
+  let clockFormattersReady = false;
+  function ensureClockFormatters() {
+    if (clockFormattersReady) return;
+    clockFormattersReady = true;
     HUBS.forEach(hub => {
       try {
-        // Format time in target timezone
-        const timeFormatter = new Intl.DateTimeFormat('en-US', {
+        hub._timeFmt = new Intl.DateTimeFormat('en-US', {
           timeZone: hub.tz,
           hour: '2-digit',
           minute: '2-digit',
           second: '2-digit',
           hour12: false
         });
+        if (hub.dateEl) {
+          hub._dateFmt = new Intl.DateTimeFormat('en-US', {
+            timeZone: hub.tz,
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          });
+        }
+      } catch (_) {}
+    });
+  }
 
-        const parts = timeFormatter.formatToParts(now);
+  function updateClocks() {
+    ensureClockFormatters();
+    const now = new Date();
+
+    HUBS.forEach(hub => {
+      try {
+        if (!hub._timeFmt) return;
+        const parts = hub._timeFmt.formatToParts(now);
         let h = 0, m = 0, s = 0;
         parts.forEach(p => {
           if (p.type === 'hour') h = parseInt(p.value, 10);
@@ -132,7 +177,6 @@
           if (p.type === 'second') s = parseInt(p.value, 10);
         });
 
-        // Update analog hands
         const secDeg = s * 6;
         const minDeg = m * 6 + s * 0.1;
         const hrDeg = (h % 12) * 30 + m * 0.5;
@@ -145,30 +189,18 @@
         if (handMin) handMin.style.transform = `rotate(${minDeg}deg)`;
         if (handHr) handHr.style.transform = `rotate(${hrDeg}deg)`;
 
-        // Update digital display
         const digEl = document.getElementById(hub.digitalEl);
         if (digEl) {
-          if (hub.id === 'india') {
-            const pad = n => String(n).padStart(2, '0');
-            digEl.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
-          } else {
-            const pad = n => String(n).padStart(2, '0');
-            digEl.textContent = `${pad(h)}:${pad(m)}`;
-          }
+          const pad = n => String(n).padStart(2, '0');
+          digEl.textContent = hub.id === 'india'
+            ? `${pad(h)}:${pad(m)}:${pad(s)}`
+            : `${pad(h)}:${pad(m)}`;
         }
 
-        // Update date for India master
-        if (hub.dateEl) {
+        if (hub.dateEl && hub._dateFmt) {
           const dateEl = document.getElementById(hub.dateEl);
           if (dateEl) {
-            const dateFormatter = new Intl.DateTimeFormat('en-US', {
-              timeZone: hub.tz,
-              weekday: 'long',
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric'
-            });
-            dateEl.textContent = dateFormatter.format(now);
+            dateEl.textContent = hub._dateFmt.format(now);
           }
         }
       } catch (e) {
@@ -243,9 +275,29 @@
     });
   }
 
-  // Start World Clocks
-  updateClocks();
-  setInterval(updateClocks, 1000);
+  // Start World Clocks ONLY when #chronometer section is near viewport (avoids TBT & style recalc at hero)
+  const chronoEl = document.getElementById('chronometer');
+  let clockTimer = null;
+  function startClocks() {
+    if (clockTimer) return;
+    updateClocks();
+    clockTimer = setInterval(updateClocks, 1000);
+  }
+  function stopClocks() {
+    if (clockTimer) {
+      clearInterval(clockTimer);
+      clockTimer = null;
+    }
+  }
+  if (chronoEl && 'IntersectionObserver' in window) {
+    const chronoObs = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) startClocks();
+      else stopClocks();
+    }, { rootMargin: '200px 0px' });
+    chronoObs.observe(chronoEl);
+  } else {
+    setTimeout(startClocks, 800);
+  }
 
   // --- Crystal Glass Navigation Menu Open/Close Toggle ---
   const navFloatingCard = document.getElementById('nav-floating-card');
@@ -331,25 +383,25 @@
     'claude-code-101': {
       issuer: 'ANTHROPIC • CLAUDE ACADEMY',
       title: 'Claude Code 101',
-      img: 'assets/certs/claude-code-101.png?v=11.0',
+      img: 'assets/certs/claude-code-101.webp',
       verifyUrl: 'https://academy.claude.com/verify/b74bb344e65de257a26c3b2678a46d25'
     },
     'claude-ai-fluency': {
       issuer: 'ANTHROPIC • CLAUDE ACADEMY',
       title: 'AI Fluency for students',
-      img: 'assets/certs/claude-ai-fluency.png?v=8.0',
+      img: 'assets/certs/claude-ai-fluency.webp',
       verifyUrl: 'https://academy.claude.com/verify/121f7e3fd0f1aebb1b0cbfa7b2e16c1f'
     },
     'claude-ai-fluency-builders': {
       issuer: 'ANTHROPIC • CLAUDE ACADEMY',
       title: 'AI Fluency for builders',
-      img: 'assets/certs/claude-ai-fluency-builders.png?v=9.0',
+      img: 'assets/certs/claude-ai-fluency-builders.webp',
       verifyUrl: 'https://academy.claude.com/verify/8b032450790aba4b2610db91048a6502'
     },
     'claude-code-in-action': {
       issuer: 'ANTHROPIC • CLAUDE ACADEMY',
       title: 'Claude Code in action',
-      img: 'assets/certs/claude-code-in-action.png?v=10.0',
+      img: 'assets/certs/claude-code-in-action.webp',
       verifyUrl: 'https://academy.claude.com/verify/8e47045c30198a509eda813bd9966661'
     }
   };
@@ -429,9 +481,6 @@
     });
   }
 
-  document.querySelectorAll('.cert-plaque-3d').forEach(el => bind3DInteractiveFlipTilt(el, 10, true));
-  document.querySelectorAll('.medallion-coin-3d').forEach(el => bind3DInteractiveFlipTilt(el, 16, false));
-
   // Helper for mascot emotion buttons
   window.triggerEmotion = function(emotion) {
     if (typeof window.triggerMascotEmotion === 'function') {
@@ -440,14 +489,19 @@
   };
 
   // Initialize Mascot with enhanced size
-  document.addEventListener('DOMContentLoaded', () => {
+  function bootMascot() {
     if (typeof window.createSabhyamMascot === 'function') {
       window.createSabhyamMascot('sabhyam-mascot-hero', {
         size: 210,
-        directions: 'assets/mascots/sabhyam-directions.webp?v=4.2',
-        reactions: 'assets/mascots/sabhyam-reactions.webp?v=4.2'
+        directions: 'assets/mascots/sabhyam-directions.webp?v=4.3',
+        reactions: 'assets/mascots/sabhyam-reactions.webp?v=4.3'
       });
     }
-  });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootMascot);
+  } else {
+    bootMascot();
+  }
 
 })();
