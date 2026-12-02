@@ -507,10 +507,13 @@
         }
       });
     };
-    if (window.scrollY > 20 || window.location.hash) {
+    if (window.location.hash) {
       hydrateAll();
       return;
     }
+    requestAnimationFrame(() => {
+      if (window.scrollY > 20) hydrateAll();
+    });
     const opts = { passive: true, once: true };
     window.addEventListener('scroll', hydrateAll, opts);
     window.addEventListener('wheel', hydrateAll, opts);
@@ -527,7 +530,7 @@
     if (typeof window.createSabhyamMascot === 'function') {
       window.createSabhyamMascot('sabhyam-mascot-hero', {
         size: 210,
-        directions: 'assets/mascots/sabhyam-directions.webp?v=4.4',
+        directions: 'assets/mascots/sabhyam-directions.webp?v=4.5',
         reactions: 'assets/mascots/sabhyam-reactions.webp?v=4.4'
       });
     }
