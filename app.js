@@ -488,13 +488,42 @@
     }
   };
 
+  // Defer #whoami and #works images until first scroll/navigation so initial mobile load stays lightweight
+  function initLazyImages() {
+    let hydrated = false;
+    const hydrateAll = () => {
+      if (hydrated) return;
+      hydrated = true;
+      document.querySelectorAll('img[data-src]').forEach((img) => {
+        if (img.dataset.src) {
+          img.removeAttribute('loading');
+          img.src = img.dataset.src;
+          img.removeAttribute('data-src');
+        }
+      });
+    };
+    if (window.scrollY > 20 || window.location.hash) {
+      hydrateAll();
+      return;
+    }
+    const opts = { passive: true, once: true };
+    window.addEventListener('scroll', hydrateAll, opts);
+    window.addEventListener('wheel', hydrateAll, opts);
+    window.addEventListener('touchstart', hydrateAll, opts);
+    window.addEventListener('hashchange', hydrateAll, opts);
+    document.querySelectorAll('.nav-links-collapsible a').forEach((a) => {
+      a.addEventListener('click', hydrateAll, opts);
+    });
+  }
+
   // Initialize Mascot with enhanced size
   function bootMascot() {
+    initLazyImages();
     if (typeof window.createSabhyamMascot === 'function') {
       window.createSabhyamMascot('sabhyam-mascot-hero', {
         size: 210,
-        directions: 'assets/mascots/sabhyam-directions.webp?v=4.3',
-        reactions: 'assets/mascots/sabhyam-reactions.webp?v=4.3'
+        directions: 'assets/mascots/sabhyam-directions.webp?v=4.4',
+        reactions: 'assets/mascots/sabhyam-reactions.webp?v=4.4'
       });
     }
   }

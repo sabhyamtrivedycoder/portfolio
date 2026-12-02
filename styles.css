@@ -4,7 +4,21 @@
    and 3D Physical Bookcases.
    ========================================================================== */
 
-/* Fonts loaded asynchronously via index.html to avoid render-blocking waterfall */
+/* Self-hosted Latin WOFF2 Fonts (zero external render-blocking waterfall) */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('assets/fonts/fraunces-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('assets/fonts/plus-jakarta-latin.woff2') format('woff2');
+}
 
 :root {
   /* True Dreamscape Palette */
@@ -2668,6 +2682,28 @@ a {
   .milestone-card {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+  .hero-name-sculpted {
+    text-shadow: 0 6px 16px rgba(31, 24, 61, 0.22);
+  }
+  .mascot-speech-bubble,
+  .butterfly-3d-rig,
+  .butterfly-wing-3d,
+  .medallion-orbit-stage,
+  .medallion-holo-shadow,
+  .live-pulse-dot {
+    animation: none;
+  }
+  .butterfly-3d-rig {
+    filter: none;
+    will-change: auto;
+  }
+  .chronometer-pill {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .hero-card-glow {
+    filter: none;
   }
 }
 

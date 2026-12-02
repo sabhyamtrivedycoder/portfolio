@@ -133,10 +133,10 @@
       reactionsLoaded = true;
       reactLayer.style.backgroundImage = `url('${reactionsUrl}')`;
     }
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(() => ensureReactionsLoaded(), { timeout: 2500 });
+    if (document.readyState === 'complete') {
+      setTimeout(ensureReactionsLoaded, 5500);
     } else {
-      setTimeout(ensureReactionsLoaded, 1500);
+      window.addEventListener('load', () => setTimeout(ensureReactionsLoaded, 5500), { once: true });
     }
 
     let sector = -1;
