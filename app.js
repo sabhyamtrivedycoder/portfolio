@@ -7,7 +7,8 @@
 (function() {
   'use strict';
 
-  // --- Dynamic 3D Mouse Parallax Engine ---
+  // --- Dynamic 3D Mouse Parallax Engine (desktop fine pointer only) ---
+  const canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
   const balloon = document.querySelector('.floating-balloon');
   const cloudRight = document.querySelector('.cloud-hero-right');
   const cloudLeft = document.querySelector('.cloud-hero-left');
@@ -19,7 +20,7 @@
   let lastMouseX = 0;
   let lastMouseY = 0;
 
-  window.addEventListener('mousemove', (e) => {
+  if (canHover) window.addEventListener('mousemove', (e) => {
     lastMouseX = e.clientX;
     lastMouseY = e.clientY;
     if (parallaxPending) return;
@@ -77,10 +78,12 @@
   }
 
   function initBelowFoldTilt() {
-    document.querySelectorAll('.pocket-console-chassis').forEach(el => apply3DTilt(el, 8));
-    document.querySelectorAll('.polaroid-frame').forEach(el => apply3DTilt(el, 14));
-    document.querySelectorAll('.chronometer-hero-card').forEach(el => apply3DTilt(el, 5));
-    document.querySelectorAll('.hub-3d-card').forEach(el => apply3DTilt(el, 10));
+    if (canHover) {
+      document.querySelectorAll('.pocket-console-chassis').forEach(el => apply3DTilt(el, 8));
+      document.querySelectorAll('.polaroid-frame').forEach(el => apply3DTilt(el, 14));
+      document.querySelectorAll('.chronometer-hero-card').forEach(el => apply3DTilt(el, 5));
+      document.querySelectorAll('.hub-3d-card').forEach(el => apply3DTilt(el, 10));
+    }
     document.querySelectorAll('.cert-plaque-3d').forEach(el => bind3DInteractiveFlipTilt(el, 10, true));
     document.querySelectorAll('.medallion-coin-3d').forEach(el => bind3DInteractiveFlipTilt(el, 16, false));
   }
@@ -448,37 +451,39 @@
       }
     });
 
-    el.addEventListener('mousemove', (e) => {
-      const rect = el.getBoundingClientRect();
-      const xPct = (e.clientX - rect.left) / rect.width;
-      const yPct = (e.clientY - rect.top) / rect.height;
-      const tiltY = (xPct - 0.5) * 2 * maxTilt;
-      const tiltX = -(yPct - 0.5) * 2 * maxTilt;
-      const baseRotY = el.classList.contains('is-flipped') ? 180 : 0;
+    if (canHover) {
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const xPct = (e.clientX - rect.left) / rect.width;
+        const yPct = (e.clientY - rect.top) / rect.height;
+        const tiltY = (xPct - 0.5) * 2 * maxTilt;
+        const tiltX = -(yPct - 0.5) * 2 * maxTilt;
+        const baseRotY = el.classList.contains('is-flipped') ? 180 : 0;
 
-      el.style.transition = 'transform 0.12s ease-out';
-      el.style.transform = `rotateY(${baseRotY + tiltY}deg) rotateX(${tiltX}deg) scale3d(1.03, 1.03, 1.03)`;
+        el.style.transition = 'transform 0.12s ease-out';
+        el.style.transform = `rotateY(${baseRotY + tiltY}deg) rotateX(${tiltX}deg) scale3d(1.03, 1.03, 1.03)`;
 
-      if (trackGlare) {
-        const glareEl = el.querySelector('.plaque-glare');
-        if (glareEl) {
-          glareEl.style.setProperty('--glare-x', `${(xPct * 100).toFixed(1)}%`);
-          glareEl.style.setProperty('--glare-y', `${(yPct * 100).toFixed(1)}%`);
-          glareEl.style.setProperty('--glare-opacity', '1');
+        if (trackGlare) {
+          const glareEl = el.querySelector('.plaque-glare');
+          if (glareEl) {
+            glareEl.style.setProperty('--glare-x', `${(xPct * 100).toFixed(1)}%`);
+            glareEl.style.setProperty('--glare-y', `${(yPct * 100).toFixed(1)}%`);
+            glareEl.style.setProperty('--glare-opacity', '1');
+          }
         }
-      }
-    });
+      }, { passive: true });
 
-    el.addEventListener('mouseleave', () => {
-      const baseRotY = el.classList.contains('is-flipped') ? 180 : 0;
-      el.style.transition = 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)';
-      el.style.transform = `rotateY(${baseRotY}deg)`;
+      el.addEventListener('mouseleave', () => {
+        const baseRotY = el.classList.contains('is-flipped') ? 180 : 0;
+        el.style.transition = 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)';
+        el.style.transform = `rotateY(${baseRotY}deg)`;
 
-      if (trackGlare) {
-        const glareEl = el.querySelector('.plaque-glare');
-        if (glareEl) glareEl.style.setProperty('--glare-opacity', '0');
-      }
-    });
+        if (trackGlare) {
+          const glareEl = el.querySelector('.plaque-glare');
+          if (glareEl) glareEl.style.setProperty('--glare-opacity', '0');
+        }
+      }, { passive: true });
+    }
   }
 
   // Helper for mascot emotion buttons

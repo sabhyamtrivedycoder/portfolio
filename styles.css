@@ -9,14 +9,14 @@
   font-family: 'Fraunces';
   font-style: normal;
   font-weight: 600 700;
-  font-display: swap;
+  font-display: optional;
   src: url('assets/fonts/fraunces-latin.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-weight: 400 700;
-  font-display: swap;
+  font-display: optional;
   src: url('assets/fonts/plus-jakarta-latin.woff2') format('woff2');
 }
 
@@ -1209,6 +1209,7 @@ a {
   width: 210px;
   height: 210px;
   margin: 0 auto;
+  contain: strict;
 }
 
 .whoami-section,
@@ -1218,8 +1219,7 @@ a {
 .certifications-section,
 .journey-section,
 .meadow-footer-stage {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 750px;
+  contain: layout style;
 }
 
 /* True 3D Butterfly System: Dual-Wing 3D Flapping & Dynamic 3D Flight Paths */
@@ -2704,6 +2704,22 @@ a {
   }
   .hero-card-glow {
     filter: none;
+  }
+  .whoami-section,
+  .polaroids-display,
+  .polaroid-frame,
+  .chronometer-stage,
+  .chronometer-hero-card,
+  .works-section,
+  .bookshelf-section,
+  .books-3d-stage,
+  .certifications-section,
+  .plaques-grid,
+  .cert-plaque-3d,
+  .medallion-orbit-stage,
+  .butterfly-3d-scene {
+    perspective: none;
+    transform-style: flat;
   }
 }
 
