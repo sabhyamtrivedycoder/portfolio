@@ -39,7 +39,7 @@
   --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-hand: 'Fraunces', Georgia, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: monospace;
 }
 
 *, *::before, *::after {
@@ -660,7 +660,6 @@ a {
 
 .polaroid-label {
   font-family: var(--font-hand);
-  font-style: italic;
   font-size: 1.35rem;
   color: #2b244d;
   text-align: center;
@@ -2733,9 +2732,32 @@ a {
   .book-pages-edge {
     display: none;
   }
-  .polaroid-photo-1 { transform: rotate(-4deg); }
-  .polaroid-photo-2 { transform: rotate(5deg); }
-  .polaroid-photo-3 { transform: rotate(-2deg); }
+  .polaroid-photo-1,
+  .polaroid-photo-2,
+  .polaroid-photo-3 {
+    position: static;
+    width: 240px;
+    height: auto;
+    transform: none;
+  }
+  .polaroids-display {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .book-3d-wrapper {
+    filter: none;
+  }
+  .book-spine-face {
+    display: none;
+  }
+  .book-cover-face {
+    left: 0;
+    width: 195px;
+    transform: none;
+  }
   .plaque-front,
   .plaque-frame-inner,
   .plaque-front-bar,
