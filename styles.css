@@ -2722,6 +2722,31 @@ a {
     perspective: none;
     transform-style: flat;
   }
+  .tech-hubs-grid,
+  .medallions-3d-grid {
+    grid-template-columns: 1fr;
+  }
+  .plaque-edge,
+  .plaque-glare,
+  .coin-rim-layer,
+  .coin-holo-sweep,
+  .book-pages-edge {
+    display: none;
+  }
+  .polaroid-photo-1 { transform: rotate(-4deg); }
+  .polaroid-photo-2 { transform: rotate(5deg); }
+  .polaroid-photo-3 { transform: rotate(-2deg); }
+  .plaque-front,
+  .plaque-frame-inner,
+  .plaque-front-bar,
+  .plaque-back-content,
+  .coin-front {
+    transform: none;
+  }
+  .plaque-back,
+  .coin-back {
+    transform: rotateY(180deg);
+  }
 }
 
 @media (max-width: 720px) {
@@ -2738,15 +2763,4 @@ a {
   .plaque-back {
     padding: 1.25rem;
   }
-}
-
-/* Progressive post-load below-fold section reveal (keeps initial mobile TBT near zero) */
-body.defer-sec #whoami:not(.sec-ready),
-body.defer-sec #chronometer:not(.sec-ready),
-body.defer-sec #works:not(.sec-ready),
-body.defer-sec #bookshelf:not(.sec-ready),
-body.defer-sec #certifications:not(.sec-ready),
-body.defer-sec #journey:not(.sec-ready),
-body.defer-sec footer:not(.sec-ready) {
-  display: none;
 }
