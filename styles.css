@@ -2769,6 +2769,26 @@ a {
   .coin-back {
     transform: rotateY(180deg);
   }
+  .book-3d-wrapper,
+  .medallion-coin-3d {
+    transform-style: flat;
+  }
+  .clock-hour-ticks {
+    display: none;
+  }
+  .plaque-frame-inner {
+    aspect-ratio: auto;
+    height: 200px;
+  }
+  .polaroid-frame,
+  .pocket-console-chassis,
+  .plaque-front,
+  .plaque-back,
+  .coin-front,
+  .medallion-caption-card,
+  .milestone-dot {
+    box-shadow: none;
+  }
 }
 
 @media (max-width: 720px) {
