@@ -445,7 +445,6 @@ a {
   max-width: 380px;
   line-height: 1.4;
   border: 1px solid rgba(255, 255, 255, 0.9);
-  animation: speechFloat 4s infinite ease-in-out alternate;
 }
 
 .mascot-speech-bubble::after {
@@ -911,15 +910,13 @@ a {
   height: 275px;
   transform-style: preserve-3d;
   cursor: pointer;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
-  filter: drop-shadow(0 20px 30px rgba(31, 24, 61, 0.35));
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 5;
 }
 
 .book-3d-wrapper:hover {
   transform: translateY(-28px) translateZ(40px) scale3d(1.08, 1.08, 1.08);
   z-index: 30;
-  filter: drop-shadow(0 38px 52px rgba(31, 24, 61, 0.55));
 }
 
 /* Spine Face */
@@ -1238,7 +1235,6 @@ a {
 .butterfly-3d-rig {
   position: absolute;
   transform-style: preserve-3d;
-  will-change: transform;
 }
 
 .butterfly-3d-model {
@@ -1264,11 +1260,17 @@ a {
 
 .butterfly-wing-3d.wing-l {
   transform-origin: right center;
-  animation: flapWingLeft 0.22s infinite ease-in-out alternate;
 }
 
 .butterfly-wing-3d.wing-r {
   transform-origin: left center;
+}
+
+.meadow-scenery-container:hover .butterfly-wing-3d.wing-l {
+  animation: flapWingLeft 0.22s infinite ease-in-out alternate;
+}
+
+.meadow-scenery-container:hover .butterfly-wing-3d.wing-r {
   animation: flapWingRight 0.22s infinite ease-in-out alternate;
 }
 
@@ -1297,10 +1299,11 @@ a {
   top: 15px;
   left: 18%;
   width: 68px;
-  filter: drop-shadow(0 20px 14px rgba(25, 12, 45, 0.45));
-  animation: flightPathMonarch 7.5s infinite ease-in-out;
 }
 .butterfly-monarch .butterfly-wing-3d { width: 34px; }
+.meadow-scenery-container:hover .butterfly-monarch {
+  animation: flightPathMonarch 7.5s infinite ease-in-out;
+}
 .butterfly-monarch .wing-l { animation-duration: 0.2s; }
 .butterfly-monarch .wing-r { animation-duration: 0.2s; }
 
@@ -1327,11 +1330,9 @@ a {
   top: 25px;
   right: 22%;
   width: 52px;
-  filter: 
-    hue-rotate(195deg) 
-    brightness(1.2) 
-    saturate(1.6) 
-    drop-shadow(0 16px 12px rgba(10, 20, 60, 0.4));
+  filter: hue-rotate(195deg) brightness(1.2) saturate(1.6);
+}
+.meadow-scenery-container:hover .butterfly-morpho {
   animation: flightPathMorpho 6.2s infinite ease-in-out;
 }
 .butterfly-morpho .butterfly-wing-3d { width: 26px; }
@@ -1362,11 +1363,9 @@ a {
   top: -20px;
   left: 45%;
   width: 40px;
-  filter: 
-    hue-rotate(40deg) 
-    brightness(1.3) 
-    saturate(1.4) 
-    drop-shadow(0 12px 10px rgba(35, 20, 5, 0.35));
+  filter: hue-rotate(40deg) brightness(1.3) saturate(1.4);
+}
+.meadow-scenery-container:hover .butterfly-swallowtail {
   animation: flightPathSwallowtail 9.0s infinite ease-in-out;
 }
 .butterfly-swallowtail .butterfly-wing-3d { width: 20px; }
@@ -1447,8 +1446,7 @@ a {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(31, 24, 61, 0.65);
-  backdrop-filter: blur(16px);
+  background: rgba(31, 24, 61, 0.78);
   z-index: 10000;
   align-items: center;
   justify-content: center;
@@ -1473,9 +1471,8 @@ a {
 .chronometer-pill {
   display: inline-block;
   padding: 0.45rem 1.15rem;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 9999px;
   font-size: 0.75rem;
   letter-spacing: 2px;
@@ -1502,15 +1499,11 @@ a {
 /* Master Hero Card: India Standard Time (IST) */
 .chronometer-hero-card {
   position: relative;
-  background: linear-gradient(135deg, rgba(32, 26, 62, 0.85) 0%, rgba(20, 16, 40, 0.9) 100%);
+  background: linear-gradient(135deg, rgba(32, 26, 62, 0.92) 0%, rgba(20, 16, 40, 0.95) 100%);
   border: 1.5px solid rgba(121, 166, 255, 0.35);
   border-radius: 28px;
   padding: 2.5rem;
-  box-shadow: 
-    0 20px 50px rgba(0, 0, 0, 0.4),
-    0 0 40px rgba(12, 62, 255, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
   transform-style: preserve-3d;
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
 }
@@ -1528,9 +1521,8 @@ a {
   right: -50px;
   width: 250px;
   height: 250px;
-  background: radial-gradient(circle, rgba(12, 62, 255, 0.3) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(12, 62, 255, 0.22) 0%, transparent 70%);
   pointer-events: none;
-  filter: blur(30px);
 }
 
 .hero-card-header {
@@ -1554,7 +1546,6 @@ a {
   background: #00f0ff;
   border-radius: 50%;
   box-shadow: 0 0 12px #00f0ff;
-  animation: pulseBeacon 1.8s infinite;
 }
 
 @keyframes pulseBeacon {
@@ -1712,11 +1703,10 @@ a {
 }
 
 .hub-3d-card {
-  background: linear-gradient(135deg, rgba(32, 26, 62, 0.75) 0%, rgba(20, 16, 40, 0.8) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(135deg, rgba(32, 26, 62, 0.88) 0%, rgba(20, 16, 40, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 20px;
   padding: 1.4rem;
-  backdrop-filter: blur(14px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
@@ -1846,14 +1836,11 @@ a {
 
 /* 3D Interactive Deep-Work Focus Chronometer Dock */
 .focus-chronometer-dock {
-  background: linear-gradient(135deg, rgba(28, 22, 54, 0.9) 0%, rgba(16, 12, 34, 0.95) 100%);
+  background: linear-gradient(135deg, rgba(28, 22, 54, 0.94) 0%, rgba(16, 12, 34, 0.97) 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.15);
   border-radius: 24px;
   padding: 2rem 2.5rem;
-  backdrop-filter: blur(20px);
-  box-shadow: 
-    0 20px 50px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
 }
 
 .focus-chronometer-inner {
@@ -1988,8 +1975,7 @@ a {
   font-weight: 700;
   letter-spacing: 1.6px;
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.22);
   border: 1px solid rgba(255, 255, 255, 0.45);
   padding: 0.45rem 1.15rem;
   border-radius: 9999px;
@@ -2081,12 +2067,9 @@ a {
   position: relative;
   min-height: 325px;
   transform: translateZ(7px);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.14) 100%);
-  backdrop-filter: blur(22px) saturate(180%);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.22) 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.75);
-  box-shadow:
-    0 28px 55px rgba(31, 24, 61, 0.35),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
+  box-shadow: 0 24px 48px rgba(31, 24, 61, 0.3);
   padding: 0.9rem;
   display: flex;
   flex-direction: column;
@@ -2312,14 +2295,11 @@ a {
 
 /* Stage 2: 3D Floating Holographic Coin Medallions (OpenAI Academy) */
 .medallions-showcase-wrap {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.1) 100%);
-  backdrop-filter: blur(24px) saturate(190%);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.16) 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.6);
   border-radius: 28px;
   padding: 2.75rem 2rem;
-  box-shadow:
-    0 24px 55px rgba(31, 24, 61, 0.22),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.9);
+  box-shadow: 0 22px 48px rgba(31, 24, 61, 0.22);
 }
 
 .medallions-stage-header {
@@ -2368,7 +2348,6 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: medallionLevitate 4.4s ease-in-out infinite;
 }
 
 .medallion-3d-pedestal-unit:nth-child(2) .medallion-orbit-stage {
@@ -2523,7 +2502,6 @@ a {
   margin-top: 0.85rem;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(31, 24, 61, 0.42) 0%, rgba(31, 24, 61, 0) 70%);
-  animation: shadowPulse 4.4s ease-in-out infinite;
 }
 
 @keyframes shadowPulse {
@@ -2572,8 +2550,7 @@ a {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(15, 12, 34, 0.82);
-  backdrop-filter: blur(18px);
+  background: rgba(15, 12, 34, 0.88);
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
