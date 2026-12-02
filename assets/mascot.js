@@ -78,7 +78,8 @@
     const directionsUrl = options.directions || 'assets/mascots/sabhyam-directions.webp';
     const reactionsUrl = options.reactions || 'assets/mascots/sabhyam-reactions.webp';
 
-    container.innerHTML = `
+    if (!container.querySelector('.mascot-btn')) {
+      container.innerHTML = `
       <button type="button" class="mascot-btn" aria-label="Boop Sabhaym Mascot" style="
         position: relative;
         display: inline-block;
@@ -121,6 +122,7 @@
         </span>
       </button>
     `;
+    }
 
     const button = container.querySelector('.mascot-btn');
     const squash = container.querySelector('.mascot-squash');
