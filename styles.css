@@ -1212,14 +1212,18 @@ a {
   contain: strict;
 }
 
-.whoami-section,
+.whoami-section {
+  contain: layout style;
+}
+
 .chronometer-section,
 .works-section,
 .bookshelf-section,
 .certifications-section,
 .journey-section,
 .meadow-footer-stage {
-  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: 800px;
 }
 
 /* True 3D Butterfly System: Dual-Wing 3D Flapping & Dynamic 3D Flight Paths */
