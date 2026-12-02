@@ -38,8 +38,8 @@
   /* Typography */
   --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-hand: 'Caveat', cursive, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-hand: 'Fraunces', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 *, *::before, *::after {
@@ -660,7 +660,8 @@ a {
 
 .polaroid-label {
   font-family: var(--font-hand);
-  font-size: 1.45rem;
+  font-style: italic;
+  font-size: 1.35rem;
   color: #2b244d;
   text-align: center;
   margin-top: 6px;
@@ -1212,18 +1213,14 @@ a {
   contain: strict;
 }
 
-.whoami-section {
-  contain: layout style;
-}
-
+.whoami-section,
 .chronometer-section,
 .works-section,
 .bookshelf-section,
 .certifications-section,
 .journey-section,
 .meadow-footer-stage {
-  content-visibility: auto;
-  contain-intrinsic-size: 800px;
+  contain: layout style;
 }
 
 /* True 3D Butterfly System: Dual-Wing 3D Flapping & Dynamic 3D Flight Paths */
@@ -1567,7 +1564,7 @@ a {
 }
 
 .hub-base-title {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -1575,7 +1572,7 @@ a {
 }
 
 .hub-tz-offset {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.85rem;
   color: #79a6ff;
   font-weight: 700;
@@ -1685,7 +1682,7 @@ a {
 }
 
 .digital-time-display {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: clamp(2.8rem, 5vw, 4.2rem);
   font-weight: 700;
   color: #ffffff;
@@ -1701,7 +1698,7 @@ a {
 }
 
 .hub-location-tag {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.82rem;
   color: #79a6ff;
   letter-spacing: 1px;
@@ -1752,7 +1749,7 @@ a {
 }
 
 .hub-tz-badge {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.68rem;
   color: #79a6ff;
   background: rgba(12, 62, 255, 0.12);
@@ -1825,7 +1822,7 @@ a {
 }
 
 .hub-digital-time {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 1.6rem;
   font-weight: 700;
   color: #ffffff;
@@ -1839,7 +1836,7 @@ a {
 }
 
 .hub-status-pill {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   color: #cbd5e1;
   background: rgba(255, 255, 255, 0.05);
@@ -1873,7 +1870,7 @@ a {
 }
 
 .chronometer-tag {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   color: #79a6ff;
   letter-spacing: 2px;
@@ -1907,7 +1904,7 @@ a {
   border: 2px solid rgba(121, 166, 255, 0.3);
   border-radius: 16px;
   padding: 0.85rem 1.75rem;
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 700;
   color: #00f0ff;
@@ -1930,7 +1927,7 @@ a {
 }
 
 .btn-chrono {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 1px;
@@ -2741,4 +2738,15 @@ a {
   .plaque-back {
     padding: 1.25rem;
   }
+}
+
+/* Progressive post-load below-fold section reveal (keeps initial mobile TBT near zero) */
+body.defer-sec #whoami:not(.sec-ready),
+body.defer-sec #chronometer:not(.sec-ready),
+body.defer-sec #works:not(.sec-ready),
+body.defer-sec #bookshelf:not(.sec-ready),
+body.defer-sec #certifications:not(.sec-ready),
+body.defer-sec #journey:not(.sec-ready),
+body.defer-sec footer:not(.sec-ready) {
+  display: none;
 }
