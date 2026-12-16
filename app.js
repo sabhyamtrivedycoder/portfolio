@@ -57,7 +57,7 @@
     });
   }, { passive: true });
 
-  // --- Interactive 3D Card Tilt ---
+  // --- Interactive 3D Card Tilt & Specular Lighting ---
   function apply3DTilt(element, maxAngle = 12) {
     let tiltPending = false;
     let mx = 0;
@@ -70,14 +70,66 @@
       requestAnimationFrame(() => {
         tiltPending = false;
         const rect = element.getBoundingClientRect();
-        const xPct = ((mx - rect.left) / rect.width - 0.5) * 2;
-        const yPct = ((my - rect.top) / rect.height - 0.5) * 2;
-        element.style.transform = `perspective(800px) rotateY(${xPct * maxAngle}deg) rotateX(${-yPct * maxAngle}deg) scale3d(1.03, 1.03, 1.03)`;
+        const xNorm = (mx - rect.left) / rect.width;
+        const yNorm = (my - rect.top) / rect.height;
+        const xPct = (xNorm - 0.5) * 2;
+        const yPct = (yNorm - 0.5) * 2;
+        element.style.setProperty('--glare-x', `${(xNorm * 100).toFixed(1)}%`);
+        element.style.setProperty('--glare-y', `${(yNorm * 100).toFixed(1)}%`);
+        element.style.transform = `perspective(950px) rotateY(${xPct * maxAngle}deg) rotateX(${-yPct * maxAngle}deg) scale3d(1.03, 1.03, 1.03)`;
       });
     }, { passive: true });
 
     element.addEventListener('mouseleave', () => {
       element.style.transform = '';
+      element.style.setProperty('--glare-x', '50%');
+      element.style.setProperty('--glare-y', '20%');
+    });
+  }
+
+  // --- Interactive Tactile Console Hardware Controls ---
+  function bindConsoleHardware() {
+    document.querySelectorAll('.pocket-console-chassis').forEach((consoleEl) => {
+      const dial = consoleEl.querySelector('.console-textured-dial');
+      const oled = consoleEl.querySelector('.console-oled-window');
+      const led = consoleEl.querySelector('.console-status-led');
+      const btnA = consoleEl.querySelector('.tactile-grey-button[data-btn="a"]');
+      const btnB = consoleEl.querySelector('.tactile-grey-button[data-btn="b"]');
+
+      let dialAngle = 0;
+      const ledStates = ['', 'led-amber', 'led-cyan'];
+      let modeIdx = 0;
+
+      if (dial) {
+        dial.addEventListener('click', (e) => {
+          e.stopPropagation();
+          dialAngle += 45;
+          dial.style.transform = `translateZ(10px) rotate(${dialAngle}deg)`;
+          modeIdx = (modeIdx + 1) % ledStates.length;
+          if (led) {
+            led.className = 'console-status-led' + (ledStates[modeIdx] ? ' ' + ledStates[modeIdx] : '');
+          }
+          if (oled) {
+            oled.dataset.tint = String(modeIdx);
+          }
+        });
+      }
+
+      if (btnA && oled) {
+        btnA.addEventListener('click', (e) => {
+          e.stopPropagation();
+          oled.classList.toggle('oled-scanlines');
+          btnA.classList.toggle('is-latched');
+        });
+      }
+
+      if (btnB && oled) {
+        btnB.addEventListener('click', (e) => {
+          e.stopPropagation();
+          oled.classList.toggle('oled-boost');
+          btnB.classList.toggle('is-latched');
+        });
+      }
     });
   }
 
@@ -86,8 +138,9 @@
       document.querySelectorAll('.pocket-console-chassis').forEach(el => apply3DTilt(el, 8));
       document.querySelectorAll('.polaroid-frame').forEach(el => apply3DTilt(el, 14));
     }
-    document.querySelectorAll('.cert-plaque-3d').forEach(el => bind3DInteractiveFlipTilt(el, 10, true));
-    document.querySelectorAll('.medallion-coin-3d').forEach(el => bind3DInteractiveFlipTilt(el, 16, false));
+    bindConsoleHardware();
+    document.querySelectorAll('.cert-plaque-3d').forEach(el => bind3DInteractiveFlipTilt(el, 12, true));
+    document.querySelectorAll('.medallion-coin-3d').forEach(el => bind3DInteractiveFlipTilt(el, 18, true));
   }
   if ('requestIdleCallback' in window) {
     requestIdleCallback(initBelowFoldTilt, { timeout: 1200 });
@@ -257,12 +310,11 @@
         el.style.transform = `rotateY(${baseRotY + tiltY}deg) rotateX(${tiltX}deg) scale3d(1.03, 1.03, 1.03)`;
 
         if (trackGlare) {
-          const glareEl = el.querySelector('.plaque-glare');
-          if (glareEl) {
+          el.querySelectorAll('.plaque-glare, .coin-glare').forEach((glareEl) => {
             glareEl.style.setProperty('--glare-x', `${(xPct * 100).toFixed(1)}%`);
             glareEl.style.setProperty('--glare-y', `${(yPct * 100).toFixed(1)}%`);
             glareEl.style.setProperty('--glare-opacity', '1');
-          }
+          });
         }
       }, { passive: true });
 
@@ -272,8 +324,9 @@
         el.style.transform = `rotateY(${baseRotY}deg)`;
 
         if (trackGlare) {
-          const glareEl = el.querySelector('.plaque-glare');
-          if (glareEl) glareEl.style.setProperty('--glare-opacity', '0');
+          el.querySelectorAll('.plaque-glare, .coin-glare').forEach((glareEl) => {
+            glareEl.style.setProperty('--glare-opacity', '0');
+          });
         }
       }, { passive: true });
     }

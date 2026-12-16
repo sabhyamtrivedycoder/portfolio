@@ -2803,3 +2803,619 @@ a {
 .cert-plaque-3d.is-flipped .plaque-back, .medallion-coin-3d.is-flipped .coin-back { opacity: 1; visibility: visible; pointer-events: auto; }
 @media (min-width: 720px) { .medallions-3d-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 1.75rem; } }
 @media (max-width: 720px) { .books-3d-stage { flex-wrap: wrap; } }
+
+/* ==========================================================================
+   Volumetric 3D Models Upgrade (Hero Stage, Polaroids, Consoles, Books, Certs, Butterflies)
+   ========================================================================== */
+
+/* 1. Hero 3D Mascot Stage */
+.mascot-chibi-pod {
+  perspective: 950px;
+  transform-style: preserve-3d;
+  padding-top: 6px;
+}
+
+.mascot-orbital-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 262px;
+  height: 262px;
+  margin: -140px 0 0 -131px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 24px rgba(121, 166, 255, 0.3), inset 0 0 18px rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+  transform-style: preserve-3d;
+  animation: mascotOrbitA 18s linear infinite;
+  z-index: 0;
+}
+
+.mascot-orbital-ring::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 12px #93c5fd, 0 0 22px #ffffff;
+}
+
+.mascot-orbital-ring-2 {
+  width: 294px;
+  height: 294px;
+  margin: -156px 0 0 -147px;
+  border: 1px dashed rgba(165, 243, 252, 0.42);
+  box-shadow: none;
+  animation: mascotOrbitB 24s linear infinite;
+}
+
+.mascot-orbital-ring-2::after {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  background: #fde68a;
+  box-shadow: 0 0 10px #fde68a;
+}
+
+@keyframes mascotOrbitA {
+  0% { transform: rotateX(70deg) rotateY(-14deg) rotateZ(0deg); }
+  100% { transform: rotateX(70deg) rotateY(-14deg) rotateZ(360deg); }
+}
+
+@keyframes mascotOrbitB {
+  0% { transform: rotateX(74deg) rotateY(16deg) rotateZ(360deg); }
+  100% { transform: rotateX(74deg) rotateY(16deg) rotateZ(0deg); }
+}
+
+#sabhyam-mascot-hero {
+  position: relative;
+  z-index: 2;
+  transform: translateZ(26px);
+}
+
+.mascot-cloud-base {
+  position: relative;
+  width: 248px;
+  height: 32px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(226, 216, 252, 0.8) 58%, rgba(185, 170, 235, 0.78) 100%);
+  box-shadow:
+    0 20px 36px rgba(31, 24, 61, 0.34),
+    inset 0 2px 3px rgba(255, 255, 255, 0.98),
+    inset 0 -4px 6px rgba(99, 102, 241, 0.22);
+  transform: translateZ(16px);
+  transform-style: preserve-3d;
+  z-index: 3;
+}
+
+.mascot-cloud-skirt {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -9px;
+  height: 12px;
+  border-radius: 0 0 9999px 9999px;
+  background: linear-gradient(180deg, rgba(132, 114, 212, 0.88), rgba(62, 48, 128, 0.94));
+  z-index: -1;
+  pointer-events: none;
+}
+
+.mascot-cloud-aura {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: -24px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(121, 166, 255, 0.55) 0%, rgba(31, 24, 61, 0) 72%);
+  filter: blur(5px);
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* 2. 3D Cardstock Polaroids */
+.polaroid-frame {
+  box-shadow:
+    0 22px 46px rgba(31, 24, 61, 0.3),
+    0 4px 0 #dcd7e8,
+    0 7px 14px rgba(15, 12, 34, 0.22),
+    inset 0 1px 0 #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.polaroid-frame .img-crop {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.34), 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform: translateZ(6px);
+}
+
+.polaroid-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 58px;
+  height: 18px;
+  margin-left: -29px;
+  background: rgba(255, 251, 232, 0.72);
+  border-left: 1px dashed rgba(255, 255, 255, 0.75);
+  border-right: 1px dashed rgba(255, 255, 255, 0.75);
+  box-shadow: 0 3px 6px rgba(31, 24, 61, 0.2);
+  transform: rotate(-3deg) translateZ(14px);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.polaroid-photo-2 .polaroid-tape {
+  transform: rotate(4deg) translateZ(14px);
+}
+
+/* 3. Volumetric 3D Pocket Consoles & Interactive Hardware */
+.pocket-console-chassis {
+  background: linear-gradient(145deg, #f3f1ec 0%, #e6e1d8 58%, #d7d0c4 100%);
+  box-shadow:
+    0 34px 70px -12px rgba(24, 18, 48, 0.44),
+    0 10px 0 #b8b0a3,
+    inset 0 3px 2px rgba(255, 255, 255, 0.96),
+    inset 0 -5px 8px rgba(0, 0, 0, 0.14);
+  transform-style: preserve-3d;
+}
+
+.pocket-console-chassis::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 44px;
+  background: radial-gradient(
+    circle 340px at var(--glare-x, 50%) var(--glare-y, 20%),
+    rgba(255, 255, 255, 0.32),
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.console-chassis-rim {
+  position: absolute;
+  inset: 6px -2px -12px -2px;
+  border-radius: 48px;
+  background: linear-gradient(180deg, #b8b0a2 0%, #898175 68%, #635c53 100%);
+  transform: translateZ(-14px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.console-oled-window {
+  background: #080b10;
+  transform: translateZ(10px);
+  border: 6px solid #cdc7bd;
+  box-shadow:
+    inset 0 8px 18px rgba(0, 0, 0, 0.9),
+    0 4px 10px rgba(0, 0, 0, 0.18),
+    0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.console-oled-window[data-tint="1"] img {
+  filter: saturate(1.22) contrast(1.06) hue-rotate(-8deg);
+}
+
+.console-oled-window[data-tint="2"] img {
+  filter: saturate(1.3) contrast(1.1) hue-rotate(12deg);
+}
+
+.console-oled-window.oled-boost img {
+  filter: brightness(1.14) contrast(1.12) saturate(1.25);
+}
+
+.console-oled-glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 36%,
+    transparent 44%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+.console-oled-window.oled-scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.24) 0px,
+    rgba(0, 0, 0, 0.24) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+.console-status-led {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981, 0 0 4px #ffffff;
+  z-index: 5;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.console-status-led.led-amber {
+  background: #f59e0b;
+  box-shadow: 0 0 12px #f59e0b, 0 0 4px #ffffff;
+}
+
+.console-status-led.led-cyan {
+  background: #06b6d4;
+  box-shadow: 0 0 12px #06b6d4, 0 0 4px #ffffff;
+}
+
+.console-control-deck {
+  transform-style: preserve-3d;
+}
+
+.console-study-card {
+  transform: translateZ(14px);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.85),
+    0 10px 22px rgba(15, 12, 34, 0.24);
+}
+
+.console-hardware-row {
+  transform-style: preserve-3d;
+}
+
+.console-textured-dial {
+  transform: translateZ(10px);
+  background: radial-gradient(circle at 32% 30%, #68627a 0%, #2a2635 72%, #181520 100%);
+  box-shadow:
+    0 6px 0 #1b1824,
+    0 12px 18px rgba(0, 0, 0, 0.42),
+    inset 0 2px 3px rgba(255, 255, 255, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 0;
+}
+
+.tactile-grey-button {
+  transform: translateZ(9px);
+  box-shadow:
+    0 5px 0 #2a2634,
+    0 10px 16px rgba(0, 0, 0, 0.38),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.45);
+  position: relative;
+  padding: 0;
+}
+
+.tactile-grey-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tactile-grey-button.is-latched {
+  transform: translateZ(4px) translateY(3px);
+  box-shadow:
+    0 2px 0 #1d1a24,
+    0 4px 8px rgba(0, 0, 0, 0.45);
+}
+
+.tactile-grey-button.is-latched::after {
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+/* 4. Volumetric 6-Faced 3D Hardcover Books & Walnut Shelf */
+.books-3d-stage {
+  perspective: 1800px;
+  padding: 48px 0 42px 0;
+  gap: 3.5rem;
+  transform-style: preserve-3d;
+}
+
+.book-3d-wrapper {
+  width: 186px;
+  height: 275px;
+  transform-style: preserve-3d !important;
+  transform: rotateY(24deg) rotateX(-6deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-3d-wrapper:hover {
+  transform: translateY(-22px) translateZ(56px) rotateY(4deg) rotateX(-2deg) scale3d(1.06, 1.06, 1.06);
+  z-index: 30;
+}
+
+.book-spine-face {
+  display: flex !important;
+  top: 0;
+  left: 0;
+  width: 46px;
+  height: 275px;
+  transform-origin: left center;
+  transform: translateZ(-23px) rotateY(-90deg);
+  border-radius: 4px 0 0 4px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 12px rgba(0, 0, 0, 0.22),
+    -4px 0 12px rgba(15, 12, 34, 0.28);
+}
+
+.book-spine-ribs {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, transparent 45%, rgba(0, 0, 0, 0.25) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 3px, transparent 4px, transparent 18px, rgba(0, 0, 0, 0.14) 19px, transparent 22px, transparent 253px, rgba(0, 0, 0, 0.14) 254px, transparent 257px, rgba(255, 255, 255, 0.18) 271px);
+  pointer-events: none;
+}
+
+.book-cover-face {
+  position: absolute;
+  top: 0;
+  left: 0 !important;
+  width: 186px !important;
+  height: 275px;
+  transform-origin: left center;
+  transform: translateZ(23px) rotateY(0deg) !important;
+  border-radius: 0 5px 5px 0;
+  box-shadow:
+    12px 18px 34px rgba(24, 18, 52, 0.42),
+    inset -3px 0 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  z-index: 4;
+}
+
+.book-3d-wrapper:hover .book-cover-face {
+  transform: translateZ(23px) rotateY(-20deg) !important;
+  box-shadow:
+    20px 24px 44px rgba(24, 18, 52, 0.5),
+    inset -3px 0 8px rgba(0, 0, 0, 0.4);
+}
+
+.book-back-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 186px;
+  height: 275px;
+  transform: translateZ(-23px) rotateY(180deg);
+  border-radius: 5px 0 0 5px;
+  background: #1e293b;
+  box-shadow: -10px 18px 32px rgba(20, 14, 48, 0.42);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.book-steve-jobs .book-back-face { background: #e2e8f0; }
+.book-zero-to-one .book-back-face { background: #b45309; }
+.book-build-dont-talk .book-back-face { background: #141418; }
+
+.book-pages-edge {
+  display: block !important;
+  position: absolute;
+  top: 4px;
+  left: 180px;
+  width: 42px;
+  height: 267px;
+  transform-origin: left center;
+  transform: translateZ(21px) rotateY(90deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #fbfaf5 0px,
+    #fbfaf5 2px,
+    #dcd7c9 3px
+  );
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.22);
+  border-radius: 0 2px 2px 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.book-pages-top {
+  position: absolute;
+  top: 4px;
+  left: 2px;
+  width: 178px;
+  height: 42px;
+  transform-origin: center top;
+  transform: translateZ(-21px) rotateX(90deg);
+  background:
+    linear-gradient(90deg, #b91c1c 0px, #b91c1c 6px, transparent 7px),
+    repeating-linear-gradient(0deg, #fdfcf8 0px, #fdfcf8 2px, #e0dbcd 3px);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.book-pages-bottom {
+  position: absolute;
+  bottom: 4px;
+  left: 2px;
+  width: 178px;
+  height: 42px;
+  transform-origin: center bottom;
+  transform: translateZ(-21px) rotateX(-90deg);
+  background: repeating-linear-gradient(0deg, #f3f0e6 0px, #f3f0e6 2px, #d1cbbd 3px);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bookshelf-shelf-plank {
+  height: 22px;
+  background: linear-gradient(180deg, #e7d1b6 0%, #c69f78 48%, #8f6743 100%);
+  border-radius: 5px 5px 2px 2px;
+  transform: perspective(760px) rotateX(22deg);
+  transform-style: preserve-3d;
+}
+
+.shelf-apron-front {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: linear-gradient(180deg, #745134 0%, #4b321e 100%);
+  transform-origin: top center;
+  transform: rotateX(-72deg);
+  border-radius: 0 0 5px 5px;
+  box-shadow: 0 16px 28px rgba(15, 10, 34, 0.45);
+}
+
+/* 5. Deepened 22px 3D Plaques & 9-Slice Solid Coin Medallions */
+.plaque-edge {
+  display: block !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(167, 139, 250, 0.9) 45%, rgba(45, 34, 92, 0.95) 100%);
+}
+
+.plaque-edge-top { height: 22px; transform: rotateX(90deg) translateZ(11px); }
+.plaque-edge-bottom { height: 22px; transform: rotateX(-90deg) translateZ(11px); }
+.plaque-edge-left { width: 22px; transform: rotateY(-90deg) translateZ(11px); }
+.plaque-edge-right { width: 22px; transform: rotateY(90deg) translateZ(11px); }
+
+.plaque-front { transform: rotateY(0deg) translateZ(11px) !important; }
+.plaque-back { transform: rotateY(180deg) translateZ(11px) !important; }
+
+.plaque-frame-inner {
+  transform: translateZ(18px) !important;
+  box-shadow: 0 12px 28px rgba(15, 12, 34, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+.medallion-orbit-stage {
+  perspective: 1200px !important;
+  animation: medallionLevitate 4.4s ease-in-out infinite !important;
+}
+
+.medallion-holo-shadow {
+  animation: shadowPulse 4.4s ease-in-out infinite !important;
+}
+
+.medallion-3d-pedestal-unit:nth-child(2) .medallion-orbit-stage,
+.medallion-3d-pedestal-unit:nth-child(2) .medallion-holo-shadow {
+  animation-delay: -1.4s !important;
+}
+
+.medallion-3d-pedestal-unit:nth-child(3) .medallion-orbit-stage,
+.medallion-3d-pedestal-unit:nth-child(3) .medallion-holo-shadow {
+  animation-delay: -2.8s !important;
+}
+
+.coin-rim-layer {
+  display: block !important;
+  background: conic-gradient(from 45deg, #f8fafc, #93c5fd, #e9d5ff, #fde68a, #94a3b8, #f8fafc);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+}
+
+.coin-rim-1 { transform: translateZ(-6px); }
+.coin-rim-2 { transform: translateZ(-4.5px); }
+.coin-rim-3 { transform: translateZ(-3px); }
+.coin-rim-4 { transform: translateZ(-1.5px); }
+.coin-rim-5 { transform: translateZ(0px); }
+.coin-rim-6 { transform: translateZ(1.5px); }
+.coin-rim-7 { transform: translateZ(3px); }
+.coin-rim-8 { transform: translateZ(4.5px); }
+.coin-rim-9 { transform: translateZ(6px); }
+
+.coin-front {
+  transform: rotateY(0deg) translateZ(8px) !important;
+  box-shadow:
+    0 20px 38px rgba(31, 24, 61, 0.38),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.9),
+    inset 0 0 16px rgba(255, 255, 255, 0.45);
+}
+
+.coin-back {
+  transform: rotateY(180deg) translateZ(8px) !important;
+}
+
+.coin-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 140px at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.52),
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: var(--glare-opacity, 0);
+  transition: opacity 0.25s ease;
+  mix-blend-mode: overlay;
+  z-index: 4;
+}
+
+/* 6. Continuous Living 3D Butterflies */
+.butterfly-body-spine {
+  position: relative;
+}
+
+.butterfly-body-spine::before,
+.butterfly-body-spine::after {
+  content: '';
+  position: absolute;
+  top: -7px;
+  width: 1.5px;
+  height: 9px;
+  background: #1f1408;
+  border-radius: 2px;
+}
+
+.butterfly-body-spine::before {
+  left: -1px;
+  transform: rotate(-28deg);
+}
+
+.butterfly-body-spine::after {
+  right: -1px;
+  transform: rotate(28deg);
+}
+
+.butterfly-wing-3d.wing-l {
+  animation: flapWingLeft 0.3s infinite ease-in-out alternate;
+}
+
+.butterfly-wing-3d.wing-r {
+  animation: flapWingRight 0.3s infinite ease-in-out alternate;
+}
+
+.butterfly-monarch {
+  animation: flightPathMonarch 9.5s infinite ease-in-out;
+}
+
+.butterfly-morpho {
+  animation: flightPathMorpho 8s infinite ease-in-out;
+}
+
+.butterfly-swallowtail {
+  animation: flightPathSwallowtail 11s infinite ease-in-out;
+}
+
+.meadow-scenery-container:hover .butterfly-wing-3d.wing-l {
+  animation-duration: 0.16s;
+}
+
+.meadow-scenery-container:hover .butterfly-wing-3d.wing-r {
+  animation-duration: 0.16s;
+}
