@@ -101,18 +101,11 @@ runTest('All required 3D Framer and Book assets exist on disk', () => {
   }
 });
 
-// 6. 3D World Clock & Chronometer Verification
-runTest('3D World Clock & Focus Chronometer section configured with global hubs', () => {
-  assert(indexHtml.includes('id="chronometer"'), 'Must include chronometer section');
-  assert(indexHtml.includes('HOME BASE • INDIA'), 'Must include Home Base India');
-  assert(indexHtml.includes('Silicon Valley'), 'Must include Silicon Valley');
-  assert(indexHtml.includes('New York'), 'Must include New York');
-  assert(indexHtml.includes('London'), 'Must include London');
-  assert(indexHtml.includes('Tokyo'), 'Must include Tokyo');
-  assert(indexHtml.includes('Singapore'), 'Must include Singapore');
-  assert(indexHtml.includes('focus-chronometer-dock'), 'Must include focus chronometer dock');
-  assert(appJs.includes('Asia/Kolkata'), 'app.js must handle Asia/Kolkata timezone');
-  assert(appJs.includes('America/Los_Angeles'), 'app.js must handle America/Los_Angeles timezone');
+// 6. Verify World Clock / Chronometer section removed
+runTest('World Clock & Focus Chronometer section cleanly removed', () => {
+  assert(!indexHtml.includes('id="chronometer"'), 'Chronometer section must be removed');
+  assert(!indexHtml.includes('href="#chronometer"'), 'World Clock nav link must be removed');
+  assert(!appJs.includes('updateClocks'), 'Clock update engine must be removed');
 });
 
 // 7. Crystal Glass Navigation & Open/Close Toggle
