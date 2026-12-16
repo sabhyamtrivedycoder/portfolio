@@ -136,7 +136,22 @@ runTest('3D Certifications Vault configured with 4 Claude plaques and 3 OpenAI m
   assert(appJs.includes('bind3DInteractiveFlipTilt'), 'app.js must bind interactive 3D flip and tilt');
 });
 
-// 9. Zero Emojis Constraint
+// 9. Projects & Logos Verification (No Sabhyam AI, No personal photos in #works)
+runTest('Projects section uses crisp brand logos with no Sabhyam AI or personal photos', () => {
+  const worksSection = indexHtml.slice(indexHtml.indexOf('id="works"'), indexHtml.indexOf('id="bookshelf"'));
+  assert(!worksSection.toLowerCase().includes('sabhyam ai'), 'Works section must not mention Sabhyam AI');
+  assert(!worksSection.includes('sabhyam-ai-mcp'), 'Works section must not include sabhyam-ai-mcp');
+  assert(!worksSection.includes('assets/photos/'), 'Works section must not use personal photos');
+  assert(!worksSection.includes('sabhyam.webp'), 'Works section must not use sabhyam.webp photo');
+  assert(worksSection.includes('assets/spark2ship-brand.svg'), 'Must use Spark2Ship SVG brand logo');
+  assert(worksSection.includes('assets/shunya-brand.svg'), 'Must use shunya.exe SVG brand logo');
+  assert(worksSection.includes('assets/vision-labs-brand.svg'), 'Must use Vision Labs SVG brand logo');
+  assert(fs.existsSync(path.join(portfolioDir, 'assets/spark2ship-brand.svg')), 'spark2ship-brand.svg must exist');
+  assert(fs.existsSync(path.join(portfolioDir, 'assets/shunya-brand.svg')), 'shunya-brand.svg must exist');
+  assert(fs.existsSync(path.join(portfolioDir, 'assets/vision-labs-brand.svg')), 'vision-labs-brand.svg must exist');
+});
+
+// 10. Zero Emojis Constraint
 runTest('Strict zero emojis check across HTML, CSS, JS, and Markdown', () => {
   const emojiRegex = /[\uD800-\uDBFF][\uDC00-\uDFFF]/g;
   const filesToCheck = [indexHtml, stylesCss, appJs, mascotJs];

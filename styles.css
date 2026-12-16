@@ -730,7 +730,7 @@ a {
 .console-oled-window img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -2783,3 +2783,23 @@ a {
     padding: 1.25rem;
   }
 }
+
+/* 3D Backface, Flip, Shelf, Mascot & Layout Polish */
+.container { width: 100%; max-width: 1140px; margin: 0 auto; }
+.mascot-chibi-pod { perspective: 800px; transform-style: preserve-3d; transition: transform 0.18s ease-out; }
+#sabhyam-mascot-hero { -webkit-mask-image: radial-gradient(circle at 50% 44%, #000 58%, transparent 84%); mask-image: radial-gradient(circle at 50% 44%, #000 58%, transparent 84%); }
+.books-3d-stage { gap: 2.25rem; }
+.book-build-dont-talk .book-cover-face img { transform: scale(1.16); }
+.cert-plaque-scene, .medallion-orbit-stage { perspective: 1400px !important; }
+.cert-plaque-3d, .medallion-coin-3d { transform-style: preserve-3d !important; }
+.plaque-face, .plaque-front, .plaque-back, .plaque-frame-inner, .plaque-front-bar, .plaque-back-content, .coin-face, .coin-front, .coin-back {
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+}
+.plaque-front, .coin-front { transform: rotateY(0deg) translateZ(7px) !important; transition: opacity 0.25s ease 0.14s, visibility 0s linear 0.14s; }
+.plaque-back, .coin-back { transform: rotateY(180deg) translateZ(7px) !important; transition: opacity 0.25s ease 0.14s, visibility 0s linear 0.14s; }
+.cert-plaque-3d:not(.is-flipped) .plaque-back, .medallion-coin-3d:not(.is-flipped) .coin-back { opacity: 0; visibility: hidden; pointer-events: none; }
+.cert-plaque-3d.is-flipped .plaque-front, .medallion-coin-3d.is-flipped .coin-front { opacity: 0; visibility: hidden; pointer-events: none; }
+.cert-plaque-3d.is-flipped .plaque-back, .medallion-coin-3d.is-flipped .coin-back { opacity: 1; visibility: visible; pointer-events: auto; }
+@media (min-width: 720px) { .medallions-3d-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 1.75rem; } }
+@media (max-width: 720px) { .books-3d-stage { flex-wrap: wrap; } }

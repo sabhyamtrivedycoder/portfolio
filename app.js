@@ -13,6 +13,7 @@
   const cloudRight = document.querySelector('.cloud-hero-right');
   const cloudLeft = document.querySelector('.cloud-hero-left');
   const heroTitle = document.querySelector('.hero-name-sculpted');
+  const mascotPod = document.querySelector('.mascot-chibi-pod');
   const speechBubble = document.querySelector('.mascot-speech-bubble');
   const butterflyScene = document.querySelector('.butterfly-3d-scene');
 
@@ -43,6 +44,9 @@
       }
       if (heroTitle) {
         heroTitle.style.transform = `perspective(1000px) rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg) translateZ(30px)`;
+      }
+      if (mascotPod) {
+        mascotPod.style.transform = `perspective(800px) rotateY(${dx * 11}deg) rotateX(${-dy * 9}deg) translateZ(14px)`;
       }
       if (speechBubble) {
         speechBubble.style.transform = `translate3d(${dx * 16}px, ${dy * 10}px, 0)`;
