@@ -1,7 +1,7 @@
 {
   "name": "sabhyam-portfolio",
   "version": "1.0.0",
-  "description": "Official flagship portfolio of Sabhyam Trivedy - 15-Year-Old Software Engineer, Founder of Spark2Ship & sabhyamai.in, and Computer Vision Innovator.",
+  "description": "Official flagship portfolio of Sabhyam Trivedy - 14-Year-Old Software Engineer, Founder of Spark2Ship & sabhyamai.in, and Computer Vision Innovator.",
   "main": "index.html",
   "scripts": {
     "start": "npx serve -l 3000 .",
