@@ -596,7 +596,10 @@ a {
 .polaroids-display {
   position: relative;
   width: 100%;
-  height: 440px;
+  height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   perspective: 1000px;
 }
 
@@ -614,7 +617,7 @@ a {
 }
 
 .polaroid-frame:hover {
-  transform: scale3d(1.1, 1.1, 1.1) rotate(0deg) !important;
+  transform: scale3d(1.06, 1.06, 1.06) rotate(0deg) !important;
   z-index: 25 !important;
   box-shadow: 0 30px 65px rgba(31, 24, 61, 0.4);
 }
@@ -628,44 +631,15 @@ a {
 }
 
 .polaroid-photo-1 {
-  top: 0px;
-  left: 18px;
-  width: 205px;
-  height: 245px;
-  transform: rotate(-6deg) translateZ(10px);
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 310px;
+  height: auto;
+  transform: rotate(-3deg) translateZ(16px);
   z-index: 2;
 }
-.polaroid-photo-1 .img-crop { height: 185px; }
-
-.polaroid-photo-2 {
-  top: 20px;
-  right: 18px;
-  width: 210px;
-  height: 250px;
-  transform: rotate(6deg) translateZ(20px);
-  z-index: 3;
-}
-.polaroid-photo-2 .img-crop { height: 190px; }
-
-.polaroid-photo-3 {
-  bottom: 8px;
-  left: 45px;
-  width: 200px;
-  height: 240px;
-  transform: rotate(-3deg) translateZ(30px);
-  z-index: 4;
-}
-.polaroid-photo-3 .img-crop { height: 180px; }
-
-.polaroid-photo-4 {
-  bottom: 0px;
-  right: 32px;
-  width: 210px;
-  height: 245px;
-  transform: rotate(4deg) translateZ(38px);
-  z-index: 5;
-}
-.polaroid-photo-4 .img-crop { height: 185px; }
+.polaroid-photo-1 .img-crop { height: 280px; }
 
 .polaroid-label {
   font-family: var(--font-hand);
@@ -2719,12 +2693,9 @@ a {
   .book-pages-edge {
     display: none;
   }
-  .polaroid-photo-1,
-  .polaroid-photo-2,
-  .polaroid-photo-3,
-  .polaroid-photo-4 {
+  .polaroid-photo-1 {
     position: static;
-    width: 240px;
+    width: 260px;
     height: auto;
     transform: none;
   }
